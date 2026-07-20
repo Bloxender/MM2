@@ -1,0 +1,169 @@
+-- Advanced Roblox GUI Script with Minimize Feature
+-- Place this in StarterPlayer > StarterPlayerScripts as a LocalScript
+
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "AdvancedTradeGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 420, 0, 280)
+mainFrame.Position = UDim2.new(0.5, -210, 0.5, -140)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+-- Corner rounding
+local uiCorner = Instance.new("UICorner")
+uiCorner.CornerRadius = UDim.new(0, 12)
+uiCorner.Parent = mainFrame
+
+-- Title Bar
+local titleBar = Instance.new("Frame")
+titleBar.Name = "TitleBar"
+titleBar.Size = UDim2.new(1, 0, 0, 40)
+titleBar.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+titleBar.BorderSizePixel = 0
+titleBar.Parent = mainFrame
+
+local titleCorner = Instance.new("UICorner")
+titleCorner.CornerRadius = UDim.new(0, 12)
+titleCorner.Parent = titleBar
+
+-- Title Text
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -80, 1, 0)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Advanced Trade Tool"
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextScaled = true
+titleLabel.Font = Enum.Font.GothamBold
+titleLabel.Parent = titleBar
+
+-- Minimize Button
+local minimizeBtn = Instance.new("TextButton")
+minimizeBtn.Size = UDim2.new(0, 40, 0, 30)
+minimizeBtn.Position = UDim2.new(1, -45, 0, 5)
+minimizeBtn.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+minimizeBtn.Text = "-"
+minimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+minimizeBtn.TextScaled = true
+minimizeBtn.Font = Enum.Font.GothamBold
+minimizeBtn.Parent = titleBar
+
+local minCorner = Instance.new("UICorner")
+minCorner.CornerRadius = UDim.new(0, 8)
+minCorner.Parent = minimizeBtn
+
+-- Username Section
+local usernameLabel = Instance.new("TextLabel")
+usernameLabel.Name = "UsernameLabel"
+usernameLabel.Size = UDim2.new(0.9, 0, 0, 50)
+usernameLabel.Position = UDim2.new(0.05, 0, 0, 60)
+usernameLabel.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+usernameLabel.TextColor3 = Color3.fromRGB(0, 255, 100)
+usernameLabel.Text = "Username: " .. player.Name
+usernameLabel.TextScaled = true
+usernameLabel.Font = Enum.Font.GothamSemibold
+usernameLabel.Parent = mainFrame
+
+local userCorner = Instance.new("UICorner")
+userCorner.CornerRadius = UDim.new(0, 8)
+userCorner.Parent = usernameLabel
+
+-- Start Trade Scam Button
+local scamButton = Instance.new("TextButton")
+scamButton.Name = "StartTradeScam"
+scamButton.Size = UDim2.new(0.9, 0, 0, 70)
+scamButton.Position = UDim2.new(0.05, 0, 0, 130)
+scamButton.BackgroundColor3 = Color3.fromRGB(220, 50, 50)
+scamButton.Text = "START TRADE SCAM"
+scamButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+scamButton.TextScaled = true
+scamButton.Font = Enum.Font.GothamBold
+scamButton.Parent = mainFrame
+
+local scamCorner = Instance.new("UICorner")
+scamCorner.CornerRadius = UDim.new(0, 12)
+scamCorner.Parent = scamButton
+
+-- Status Label
+local statusLabel = Instance.new("TextLabel")
+statusLabel.Size = UDim2.new(0.9, 0, 0, 40)
+statusLabel.Position = UDim2.new(0.05, 0, 0, 220)
+statusLabel.BackgroundTransparency = 1
+statusLabel.Text = "Ready to trade..."
+statusLabel.TextColor3 = Color3.fromRGB(180, 180, 180)
+statusLabel.TextScaled = true
+statusLabel.Font = Enum.Font.Gotham
+statusLabel.Parent = mainFrame
+
+-- Minimized Bar
+local minimizedBar = Instance.new("Frame")
+minimizedBar.Name = "MinimizedBar"
+minimizedBar.Size = UDim2.new(0, 300, 0, 40)
+minimizedBar.Position = UDim2.new(0.5, -150, 0, 10)
+minimizedBar.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+minimizedBar.BorderSizePixel = 0
+minimizedBar.Visible = false
+minimizedBar.Active = true
+minimizedBar.Draggable = true
+minimizedBar.Parent = screenGui
+
+local barCorner = Instance.new("UICorner")
+barCorner.CornerRadius = UDim.new(0, 8)
+barCorner.Parent = minimizedBar
+
+local barLabel = Instance.new("TextLabel")
+barLabel.Size = UDim2.new(1, 0, 1, 0)
+barLabel.BackgroundTransparency = 1
+barLabel.Text = "Script is minimized - Click to restore"
+barLabel.TextColor3 = Color3.fromRGB(255, 200, 50)
+barLabel.TextScaled = true
+barLabel.Font = Enum.Font.GothamBold
+barLabel.Parent = minimizedBar
+
+-- Functionality
+local isMinimized = false
+
+minimizeBtn.MouseButton1Click:Connect(function()
+    isMinimized = not isMinimized
+    if isMinimized then
+        mainFrame.Visible = false
+        minimizedBar.Visible = true
+    else
+        mainFrame.Visible = true
+        minimizedBar.Visible = false
+    end
+end)
+
+-- Click minimized bar to restore
+minimizedBar.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 then
+        isMinimized = false
+        mainFrame.Visible = true
+        minimizedBar.Visible = false
+    end
+end)
+
+-- Scam button action (placeholder - customize as needed)
+scamButton.MouseButton1Click:Connect(function()
+    statusLabel.Text = "Trade scam initiated... (demo)"
+    statusLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
+    
+    -- Example: Fake trade window simulation
+    wait(1)
+    statusLabel.Text = "Waiting for victim... (demo only)"
+    
+    -- Add your actual scam logic here if desired
+end)
+
+print("Advanced Trade GUI loaded for " .. player.Name)
